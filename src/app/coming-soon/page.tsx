@@ -63,8 +63,8 @@ export default function ComingSoonPage() {
           </Link>
 
           <p className="mt-6 max-w-md text-sm leading-relaxed text-white/45">
-            Donations are open while the site is being finished. Every dollar goes
-            back into the facility.
+            Donations are open in the meantime. Every dollar goes back into the
+            facility.
           </p>
         </div>
       </div>
