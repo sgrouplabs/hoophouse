@@ -1,38 +1,22 @@
 /**
  * ============================================================================
- * Landing Page (Server Component)
+ * Home Route ("/")
  * ============================================================================
  *
- * Home route ("/"). Composes: Hero → How It Works → Scheduling → FAQ → CTA.
- * PricingSection removed.
+ * TEMPORARY HOLDING STATE — the owners asked for a coming-soon screen while
+ * they talk to investors. This route renders the screen in
+ * src/app/coming-soon/ instead of the landing page.
  *
- * Layout inspired by Liberty Hill Athletics.
+ * The landing page itself is untouched and still in git history. Its previous
+ * version composed: Hero -> How It Works -> Scheduling -> FAQ -> CTA.
+ *
+ * To go back to the full site:
+ *   1. Restore this file:  git log --oneline -- src/app/page.tsx
+ *                          git checkout <commit-before-holding> -- src/app/page.tsx
+ *   2. Delete src/app/coming-soon/
+ *
+ * Nothing else in the project was modified.
  * ============================================================================
  */
 
-import Hero from "@/components/Hero";
-import HowItWorks from "@/components/HowItWorks";
-import SchedulingSection from "@/components/SchedulingSection";
-import FAQ from "@/components/FAQ";
-import CTASection from "@/components/CTASection";
-
-export default function HomePage() {
-  return (
-    <>
-      {/* Hero — flat grey background with value prop + CTA */}
-      <Hero />
-
-      {/* How It Works — 3-step flat grid: Book Online → Get Code → Play */}
-      <HowItWorks />
-
-      {/* Scheduling — embedded Cal.com widget */}
-      <SchedulingSection />
-
-      {/* FAQ — accordion with common questions */}
-      <FAQ />
-
-      {/* Final CTA band — orange, bold, converts */}
-      <CTASection />
-    </>
-  );
-}
+export { default, metadata } from "./coming-soon/page";
