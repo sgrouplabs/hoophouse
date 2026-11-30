@@ -144,27 +144,6 @@ export default function DonatePage() {
           </p>
         </div>
       </section>
-
-      {/* ---- CTA to Book ---- */}
-      <section className="section-padding bg-[#F2C311]">
-        <div className="mx-auto max-w-2xl px-6 text-center">
-          <h2 className="mb-6 text-3xl text-black md:text-4xl">
-            Rather Play Than Pay?
-          </h2>
-          <p className="mb-8 text-lg text-black/70">
-            Book your session in under 60 seconds. No calls, no waiting — just
-            you and the court.
-          </p>
-          <Link
-            href={SITE.calcomLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-xl bg-black px-6 py-3 text-base font-semibold text-[#F2C311] transition-all duration-200 hover:bg-gray-900 active:scale-95"
-          >
-            Book a Court Now
-          </Link>
-        </div>
-      </section>
     </>
   );
 }
