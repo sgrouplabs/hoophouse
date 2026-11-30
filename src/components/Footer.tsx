@@ -62,16 +62,6 @@ export default function Footer() {
             <ul className="space-y-1 text-sm text-white/70">
               <li>
                 <Link
-                  href={SITE.calcomLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition-colors hover:text-white"
-                >
-                  Book a Court
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/donate"
                   className="transition-colors hover:text-white"
                 >

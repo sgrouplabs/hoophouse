@@ -74,8 +74,14 @@ export const NAV_LINKS = [
   { label: "About", href: "/about" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Donate", href: "/donate" },
-  { label: "Book Court", href: "https://cal.com/hoophouse", cta: true },
 ] as const;
+
+// NOTE (holding screen): the "Book Court" CTA was removed from this list while
+// the site shows the coming-soon screen — booking is gated by src/middleware.ts,
+// so every booking link would just bounce the visitor back to the holding
+// screen. Restore the entry to bring the CTA back to the header and the mobile
+// menu:
+//   { label: "Book Court", href: "https://cal.com/hoophouse", cta: true },
 
 // -----------------------------------------------------------------------------
 // How It Works (3-step process shown on landing page)

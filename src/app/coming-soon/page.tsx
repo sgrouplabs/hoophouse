@@ -26,6 +26,7 @@
 
 import type { Metadata } from "next";
 import Link from "next/link";
+import ScrollLock from "./ScrollLock";
 
 export const metadata: Metadata = {
   title: "Flaget Hoop House 502 — Coming Soon",
@@ -36,8 +37,9 @@ export const metadata: Metadata = {
 
 export default function ComingSoonPage() {
   return (
-    <div className="fixed inset-0 z-[200] w-full overflow-y-auto bg-black px-6 text-white">
-      <div className="flex min-h-full w-full flex-col items-center justify-center py-16 text-center">
+    <div className="fixed inset-0 z-[200] w-full overflow-y-auto bg-black px-6 text-white [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ScrollLock />
+      <div className="flex min-h-full w-full flex-col items-center justify-center py-10 sm:py-14">
         <div className="mx-auto flex w-full max-w-3xl flex-col items-center text-center">
           {/* Location eyebrow */}
           <p className="mb-10 text-[11px] font-semibold uppercase tracking-[0.4em] text-brand-gold">
