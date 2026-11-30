@@ -1,60 +1,67 @@
 /**
  * ============================================================================
- * Middleware — holding-screen gate
+ * Middleware — holding-screen gate (full lockdown)
  * ============================================================================
  *
  * While the owners are talking to investors the public site shows the
- * coming-soon screen (src/app/coming-soon/). The homepage already serves it and
- * carries `noindex`, but the rest of the old site was still publicly reachable —
- * /about, /privacy and /waiver rendered the full original pages complete with
- * navigation, which is exactly what an investor poking around would find.
+ * coming-soon screen (src/app/coming-soon/) and nothing else.
  *
- * This redirects the content pages to the holding screen.
+ * Whitelist model: everything redirects to the holding screen except the paths
+ * below. That is deliberate — a new page added to the app is hidden by default
+ * rather than accidentally published.
  *
- * Deliberately NOT gated:
- *   /donate      — the owners asked to keep donations reachable
- *   /booking     — live revenue path; blocking it is a business decision, not a
- *   /checkout      deployment detail, so it stays open until told otherwise
- *   /admin, /api, /login — staff access
+ * Open:
+ *   /              holding screen
+ *   /coming-soon   holding screen
+ *   /donate        the owners asked to keep donations reachable
+ *   /thankyou      post-donation landing, part of the donation flow
+ *   /admin         staff dashboard
+ *   /login         staff sign-in
+ *   /api           everything the dashboard and forms need to function
+ *   static assets  (.png/.jpg/.svg/.css/.js/.woff2 …)
  *
- * To hide everything except /donate instead (fully "defaced"), add the booking
- * and checkout paths to GATED and remove them from the allow list below.
+ * Closed (307 -> /): /about, /privacy, /waiver, /booking, /checkout and any
+ * other route, including anything added later.
  *
- * To disable this gate entirely: delete this file.
+ * 307 on purpose: temporary and method-preserving. Nothing here is a permanent
+ * move — deleting this file restores the site exactly as it was.
  * ============================================================================
  */
 
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-/** Paths that show the holding screen instead of their original content. */
-const GATED = ["/about", "/privacy", "/waiver"];
+/** Exact paths that stay reachable. */
+const ALLOWED = new Set([
+  "/",
+  "/coming-soon",
+  "/donate",
+  "/thankyou",
+  "/admin",
+  "/login",
+]);
 
-/** Prefixes that must keep working. */
-const ALLOWED_PREFIXES = ["/donate", "/booking", "/checkout", "/admin", "/api", "/login", "/coming-soon"];
+/** Prefixes that stay reachable, with their subpaths. */
+const ALLOWED_PREFIXES = ["/admin", "/login", "/api", "/donate", "/coming-soon"];
 
-const ASSET = /\.(?:png|jpe?g|svg|webp|avif|ico|css|js|txt|xml|json|woff2?)$/i;
+const ASSET = /\.(?:png|jpe?g|svg|webp|avif|ico|css|js|txt|xml|json|map|woff2?|ttf|otf)$/i;
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname === "/") return NextResponse.next();
-  if (ASSET.test(pathname)) return NextResponse.next();
+  if (ALLOWED.has(pathname)) return NextResponse.next();
   if (ALLOWED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return NextResponse.next();
   }
-
-  const isGated = GATED.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-  if (!isGated) return NextResponse.next();
+  if (ASSET.test(pathname)) return NextResponse.next();
 
   const url = request.nextUrl.clone();
   url.pathname = "/";
   url.search = "";
-  // 307 keeps the method and is explicitly temporary — nothing here is a
-  // permanent move, the original pages come back when this file is removed.
   return NextResponse.redirect(url, 307);
 }
 
 export const config = {
+  // Skip Next's own static/image endpoints; everything else goes through the gate.
   matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
